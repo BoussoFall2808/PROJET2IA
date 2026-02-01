@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pricing Card</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 40px;
+    }
+
+    .pricing-card {
+      width: 300px;
+      margin: auto;
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: left;
+      border-radius: 8px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .pricing-card h2 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 20px;
+      color: #2ecc71;
+      margin-bottom: 15px;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .features li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    .btn {
+      background-color: #3498db;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1f6fa5;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="app"></div>
+
+  <script>
+    function createPricingCard(title, price, features) {
+      const card = document.createElement("div");
+      card.className = "pricing-card";
+
+      card.innerHTML = `
+        <h2>${title}</h2>
+        <p class="price">${price}</p>
+        <ul class="features">
+          ${features.map(feature => `<li>${feature}</li>`).join("")}
+        </ul>
+        <button class="btn">Start Trial</button>
+      `;
+
+      card.querySelector(".btn").addEventListener("click", () => {
+        alert(`Vous avez choisi le ${title}`);
+      });
+
+      return card;
+    }
+
+    // Exemple d'utilisation
+    const app = document.getElementById("app");
+
+    app.appendChild(
+      createPricingCard(
+        "Plan de base",
+        "9,99 $ / mois",
+        [
+          "1 Go de stockage",
+          "Support basique",
+          "Toutes les fonctionnalités principales"
+        ]
+      )
+    );
+  </script>
+
+</body>
+</html>
